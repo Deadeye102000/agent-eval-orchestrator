@@ -1,0 +1,47 @@
+[project]
+name = "agent-eval-orchestrator"
+version = "0.1.0"
+description = "Orchestrator for agent evaluation using LangGraph and deepagents"
+authors = [{ name = "Agent", email = "agent@example.com" }]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "langchain",
+    "langchain-anthropic",
+    "langgraph",
+    "deepagents",
+    "pydantic>=2.0.0",
+    "typer>=0.9.0",
+]
+
+[project.scripts]
+eval-orchestrator = "agent_eval_orchestrator.cli:app"
+
+[tool.poetry]
+packages = [{include = "agent_eval_orchestrator"}]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.24.0"
+ruff = "^0.9.0"
+black = "^24.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
